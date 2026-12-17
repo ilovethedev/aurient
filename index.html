@@ -1533,6 +1533,31 @@ document.addEventListener('DOMContentLoaded', async function() {
     if (mediumFigure) {
       mediumFigure.querySelector('a').href = 'https://artistandthemachine.com/reports/THE-MEDIUM-IS-NOT-NEUTRAL.pdf';
     }
+    const litepaperFigure = collageFigures.find((figure) => figure.querySelector('img')?.alt === 'Poseidon litepaper');
+    if (litepaperFigure) {
+      const williamFigure = litepaperFigure.cloneNode(true);
+      williamFigure.querySelector('a').href = 'https://www.youtube.com/watch?v=jp5cFXu-Hq4';
+      williamFigure.querySelector('img').src = 'assets/artist-and-the-machine-william.jpg';
+      williamFigure.querySelector('img').alt = 'Artist and the Machine — will.i.am';
+      williamFigure.querySelector('figcaption').textContent = 'Artist and the Machine — will.i.am';
+      litepaperFigure.after(williamFigure);
+    }
+    const zeroFigure = collageFigures.find((figure) => figure.querySelector('img')?.alt === 'ZERO Blockchain — Global Launch Event');
+    if (zeroFigure) {
+      const fortuneFigure = zeroFigure.cloneNode(true);
+      fortuneFigure.querySelector('a').href = 'https://fortune.com/2026/02/10/layerzero-blockchain-ark-citadel-cathie-wood-nyse-dtcc-ice-tokenization-crypto/';
+      fortuneFigure.querySelector('img').src = 'assets/fortune-zero.jpg';
+      fortuneFigure.querySelector('img').alt = 'Fortune — ZERO Blockchain';
+      fortuneFigure.querySelector('figcaption').textContent = 'Fortune — ZERO Blockchain';
+      const usdt0Figure = collageFigures.find((figure) => figure.querySelector('img')?.alt === 'USDT0 — $100B');
+      (usdt0Figure || zeroFigure).after(fortuneFigure);
+    }
+    const currentVentures = doc.querySelectorAll('.list-block ul')[0];
+    if (currentVentures) {
+      const stringAi = doc.createElement('li');
+      stringAi.innerHTML = '<a href="https://usestring.ai/" target="_blank" rel="noopener" class="name">String AI</a><span class="star">✦</span><span class="role">Marketing</span>';
+      currentVentures.append(stringAi);
+    }
     const bloombergFigure = collageFigures.find((figure) => figure.querySelector('img')?.alt === 'Bloomberg — Poseidon');
     const installationFigure = collageFigures.find((figure) => figure.querySelector('img')?.alt === 'Installation');
     if (bloombergFigure && installationFigure) {
