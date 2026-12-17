@@ -1328,6 +1328,56 @@ document.addEventListener('DOMContentLoaded', async function() {
         body[data-layout="column-archive-rebuild"] .aurient-rebuild-projects { column-gap: 16px; --project-gap: 24px; }
         body[data-layout="column-archive-rebuild"] .aurient-rebuild-credit .name { font-size: 20px; }
       }
+      /* Readability: text sits on near-white panels so the moving gradient never runs behind words. */
+      body[data-layout="column-archive-rebuild"] { --panel: rgba(255,255,255,0.93); }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-statement,
+      body[data-layout="column-archive-rebuild"] .services-positioning { background: var(--panel); border: 1px solid #000; padding: 14px 16px; font-size: 16px; line-height: 1.55; opacity: 1; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-statement { max-width: 34ch; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-engagement-label { display: inline-block; background: var(--panel); padding: 4px 8px; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-services-list,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-credit-list { background: var(--panel); border: 1px solid #000; padding: 0 20px; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-service:first-child,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-credit:first-child { border-top: 0; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-service:last-child,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-credit:last-child { border-bottom: 0; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-frame { background: rgba(255,255,255,0.92); }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-projects { background: var(--panel); border: 1px solid #000; padding: 20px 20px 30px; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-service p { font-size: 16px; line-height: 1.55; opacity: 1; }
+      /* Type floor: nothing a visitor needs to read is under 12px. */
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-frame { font-size: 12px; letter-spacing: 0.05em; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-status,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-credit .role,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-heading-row span { font-size: 12px; letter-spacing: 0.04em; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-row-index,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-project::before,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-credit::before { font-size: 11px; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-credit::before { top: 24px; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-project figcaption { font: 400 13px/1.35 "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: 0; text-transform: none; }
+      /* Calls to action: one solid button style everywhere the Typeform is linked. */
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-waitlist,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-cta,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-endcap a {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 0;
+        background: #000; color: #fff; text-decoration: none; white-space: nowrap;
+        font: 500 15px/1 "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: 0; text-transform: none;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-waitlist { min-height: 40px; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-waitlist:hover,
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-cta:hover { background: #ff6d4a; color: #000; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-learn { margin-top: 18px; padding-bottom: 4px; border-bottom: 1.5px solid currentColor; font: 500 15px/1 "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: 0; text-transform: none; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-endcap { display: grid; gap: 18px; justify-items: start; margin-top: 32px; padding: 28px 24px; background: #000; color: #fff; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-endcap p { margin: 0; max-width: 28ch; font: 400 22px/1.25 "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: -0.01em; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-endcap a { background: #fff; color: #000; }
+      body[data-layout="column-archive-rebuild"] .aurient-rebuild-endcap a:hover { background: #ff6d4a; }
+      body[data-layout="column-archive-rebuild"] a:focus-visible, body[data-layout="column-archive-rebuild"] button:focus-visible { outline: 2px solid #ff6d4a; outline-offset: 3px; }
+      @media (max-width: 1024px) {
+        body[data-layout="column-archive-rebuild"] .aurient-rebuild-statement { font-size: 16px; }
+        body[data-layout="column-archive-rebuild"] .aurient-rebuild-projects,
+        body[data-layout="column-archive-rebuild"] .aurient-rebuild-services-list,
+        body[data-layout="column-archive-rebuild"] .aurient-rebuild-credit-list { padding-left: 14px; padding-right: 14px; }
+        body[data-layout="column-archive-rebuild"] .aurient-rebuild-endcap--ventures { display: none; }
+      }
       @media (prefers-reduced-motion: reduce) {
         body[data-layout="column-archive-rebuild"] .aurient-rebuild-shell::before,
         body[data-layout="column-archive-rebuild"] .aurient-rebuild-shell::after { animation: none; }
@@ -1605,6 +1655,15 @@ document.addEventListener('DOMContentLoaded', async function() {
     const originalLists = document.querySelector('.lists');
     const originalFooter = document.querySelector('footer');
     const contactHref = originalHero?.querySelector('.btn')?.href || originalFooter?.querySelector('a')?.href || '#';
+    // Tags each Typeform link so submissions show which button they came from (Typeform hidden field "source").
+    const withSource = (href, source) => (/typeform\.com/.test(href) ? href.split('#')[0] + '#source=' + source : href);
+    const ctaLabel = 'Start a project →';
+    const addEndcap = (container, source, modifier) => {
+      const endcap = document.createElement('div');
+      endcap.className = `aurient-rebuild-endcap aurient-rebuild-endcap--${modifier}`;
+      endcap.innerHTML = `<p>Launching or raising soon? Tell us what you're building.</p><a href="${withSource(contactHref, source)}" target="_blank" rel="noopener">${ctaLabel}</a>`;
+      container.append(endcap);
+    };
 
     const rebuildShell = document.createElement('div');
     rebuildShell.className = 'aurient-rebuild-shell';
@@ -1613,7 +1672,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       <header class="aurient-rebuild-frame aurient-rebuild-frame--top">
         <button class="aurient-rebuild-home" type="button">aurient.</button>
         <div class="aurient-rebuild-meta">Software · Hardware · Eyewear</div>
-        <a class="aurient-rebuild-waitlist" href="${contactHref}" target="_blank" rel="noopener">Get in touch ↗</a>
+        <a class="aurient-rebuild-waitlist" href="${withSource(contactHref, 'header')}" target="_blank" rel="noopener">${ctaLabel}</a>
       </header>
       <main class="aurient-rebuild-columns" aria-label="Aurient chapters"></main>
       <footer class="aurient-rebuild-frame aurient-rebuild-frame--bottom">
@@ -1643,7 +1702,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     introTitle.textContent = 'aurient.';
     const introStatement = document.createElement('p');
     introStatement.className = 'aurient-rebuild-statement';
-    introStatement.textContent = originalHero?.querySelector('.hero-statement')?.textContent || 'Marketing support for software, hardware, and the ephemeral in between.';
+    introStatement.textContent = 'Marketing support for software, hardware, and the ephemeral in between. Fractional, or by the sprint.';
     const introPhoto = originalHero?.querySelector('img')?.cloneNode(true);
     if (introPhoto) {
       introPhoto.removeAttribute('style');
@@ -1651,10 +1710,10 @@ document.addEventListener('DOMContentLoaded', async function() {
     }
     const introCta = document.createElement('a');
     introCta.className = 'aurient-rebuild-cta';
-    introCta.href = contactHref;
+    introCta.href = withSource(contactHref, 'hero');
     introCta.target = '_blank';
     introCta.rel = 'noopener';
-    introCta.textContent = 'Get in touch ↗';
+    introCta.textContent = ctaLabel;
     const introEngagements = document.createElement('div');
     introEngagements.className = 'aurient-rebuild-engagements';
     if (introPhoto) {
@@ -1690,16 +1749,18 @@ document.addEventListener('DOMContentLoaded', async function() {
     Array.from(originalServices?.querySelectorAll('.service-card') || []).forEach((card, index) => {
       const row = document.createElement(card.matches('a') ? 'a' : 'article');
       row.className = 'aurient-rebuild-service';
+      const sourceTitle = card.querySelector('.service-title')?.textContent || '';
+      const slug = sourceTitle.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       if (card.matches('a')) {
-        row.href = card.href;
+        row.href = withSource(card.href, 'service-' + slug);
         row.target = '_blank';
         row.rel = 'noopener';
       }
-      const sourceTitle = card.querySelector('.service-title')?.textContent || '';
       const title = /^GTM\b/i.test(sourceTitle) ? 'Go-to-Market Sprints' : sourceTitle;
       const description = card.querySelector('.service-description')?.textContent || '';
       const status = Array.from(card.querySelectorAll('.service-chip')).map((item) => item.textContent).join(' · ');
-      row.innerHTML = `<span class="aurient-rebuild-row-index">0${index + 1}</span><div><h3>${title}</h3><p>${description}</p><span class="aurient-rebuild-learn">Learn more →</span></div><span class="aurient-rebuild-status">${status}</span>`;
+      const learnLabel = /funding/i.test(title) ? 'Scope a funding sprint →' : /launch/i.test(title) ? 'Scope a launch sprint →' : /content/i.test(title) ? 'Scope a content project →' : ctaLabel;
+      row.innerHTML = `<span class="aurient-rebuild-row-index">0${index + 1}</span><div><h3>${title}</h3><p>${description}</p>${card.matches('a') ? `<span class="aurient-rebuild-learn">${learnLabel}</span>` : ''}</div><span class="aurient-rebuild-status">${status}</span>`;
       servicesList.append(row);
     });
     const servicesPositioning = originalServices?.querySelector('.services-positioning')?.cloneNode(true);
@@ -1723,6 +1784,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       projectList.append(project);
     });
     selectsContent.append(projectList);
+    addEndcap(selectsContent, 'selects', 'selects');
     let projectLayoutFrame = 0;
     const layoutProjects = () => {
       cancelAnimationFrame(projectLayoutFrame);
@@ -1752,6 +1814,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       venturesList.append(row);
     });
     venturesContent.append(venturesList);
+    addEndcap(venturesContent, 'ventures', 'ventures');
 
     const experienceColumn = addRebuildColumn('05', 'Experience', 'aurient-rebuild-column--experience');
     const experienceContent = experienceColumn.querySelector('.aurient-rebuild-content');
@@ -1765,6 +1828,7 @@ document.addEventListener('DOMContentLoaded', async function() {
       experienceCreditList.append(row);
     });
     experienceContent.append(experienceCreditList);
+    addEndcap(experienceContent, 'experience', 'experience');
 
     const rebuildColumnItems = Array.from(rebuildShell.querySelectorAll('.aurient-rebuild-column'));
     const mobileRebuildQuery = window.matchMedia('(max-width: 1024px)');
